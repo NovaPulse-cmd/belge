@@ -1,41 +1,667 @@
 
-/* APK İNDİRME BÖLÜMÜ */
-.coming {
-    display: none !important;
+/* =====================================
+   BELGE ASİSTANI - ANA TASARIM
+   ===================================== */
+
+* {
+    box-sizing: border-box;
 }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    margin: 0;
+    background: #f7f8fc;
+    color: #172033;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    transition: all .2s ease;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* =====================================
+   ÜST MENÜ
+   ===================================== */
+
+.top {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px max(calc((100% - 1120px)/2), 24px);
+    background: #ffffff;
+    border-bottom: 1px solid #e8ebf2;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: #172033;
+    font-weight: 800;
+    font-size: 18px;
+}
+
+.logo {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #635bdb;
+    color: white;
+    font-size: 13px;
+}
+
+.top nav {
+    display: flex;
+    gap: 28px;
+}
+
+.top nav a,
+.footer-links a {
+    color: #596579;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.top nav a:hover,
+.footer-links a:hover {
+    color: #635bdb;
+}
+
+/* =====================================
+   GENEL BUTONLAR
+   ===================================== */
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 21px;
+    border-radius: 11px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.primary {
+    background: #635bdb;
+    color: #ffffff;
+    box-shadow: 0 8px 22px #635bdb33;
+}
+
+.primary:hover {
+    background: #5149c7;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px #635bdb44;
+}
+
+.secondary {
+    background: #ffffff;
+    color: #29344a;
+    border: 1px solid #e0e4ed;
+}
+
+.secondary:hover {
+    border-color: #635bdb;
+    color: #635bdb;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin: 30px 0 18px;
+    flex-wrap: wrap;
+}
+
+/* =====================================
+   YAZI VE BAŞLIKLAR
+   ===================================== */
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    color: #635bdb;
+}
+
+.note {
+    font-size: 12px;
+    color: #8791a2;
+}
+
+/* =====================================
+   ANA TANITIM ALANI
+   ===================================== */
+
+.hero {
+    max-width: 1120px;
+    margin: auto;
+    padding: 94px 24px 105px;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.05;
+    letter-spacing: -2.5px;
+    margin: 18px 0;
+}
+
+.hero h1 em {
+    font-style: normal;
+    color: #635bdb;
+}
+
+.hero-copy > p,
+.section-head > p,
+.premium p,
+.download p {
+    color: #687386;
+    font-size: 17px;
+    max-width: 590px;
+}
+
+/* =====================================
+   UYGULAMA ÖNİZLEME KARTI
+   ===================================== */
+
+.mock {
+    background: #ffffff;
+    border: 1px solid #e6e9f1;
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: 0 28px 80px #26314b16;
+    transform: rotate(1deg);
+}
+
+.mock-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1px solid #edf0f5;
+    padding: 4px 2px 16px;
+    color: #596579;
+    font-size: 12px;
+}
+
+.mock-head b {
+    margin-left: 12px;
+    color: #263149;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #d9deea;
+}
+
+.mock-body {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 24px 8px;
+}
+
+.file-icon {
+    background: #fff0ef;
+    color: #e65e56;
+    padding: 14px 10px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 12px;
+}
+
+.mock-body small,
+.mock-card small,
+.mock-answer small {
+    display: block;
+    color: #929bad;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.mock-card {
+    background: #f8f9fd;
+    padding: 18px;
+    border-radius: 14px;
+}
+
+.mock-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.mock-grid span {
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 12px;
+    color: #38445a;
+}
+
+.mock-answer {
+    margin-top: 14px;
+    padding: 17px;
+    background: #f1f0ff;
+    border-radius: 13px;
+}
+
+.mock-answer p {
+    font-size: 13px;
+    margin-bottom: 0;
+    color: #4e4a86;
+}
+
+/* =====================================
+   ÖZELLİKLER
+   ===================================== */
+
+.section {
+    background: #ffffff;
+    padding: 85px 24px;
+}
+
+.section-head {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 42px;
+}
+
+.section h2,
+.premium h2,
+.download h2 {
+    font-size: 36px;
+    letter-spacing: -1px;
+    margin: 8px 0 10px;
+}
+
+.section-head > p {
+    margin: auto;
+    font-size: 15px;
+}
+
+.features {
+    max-width: 1120px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.features article {
+    border: 1px solid #e9ecf3;
+    border-radius: 16px;
+    padding: 25px;
+    background: #ffffff;
+    transition: all .2s ease;
+}
+
+.features article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px #26314b10;
+    border-color: #d6d2ff;
+}
+
+.features article > span {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #f0efff;
+    color: #635bdb;
+    font-size: 20px;
+}
+
+.features h3 {
+    margin: 15px 0 5px;
+    font-size: 17px;
+}
+
+.features p {
+    margin: 0;
+    color: #748095;
+    font-size: 14px;
+}
+
+/* =====================================
+   PREMIUM
+   ===================================== */
+
+.premium {
+    max-width: 1072px;
+    margin: 80px auto;
+    padding: 48px;
+    background: #171e32;
+    border-radius: 22px;
+    color: #ffffff;
+    display: grid;
+    grid-template-columns: 1fr 270px;
+    gap: 45px;
+    align-items: center;
+}
+
+.premium p {
+    color: #c1c8d6;
+    font-size: 15px;
+}
+
+.premium .eyebrow {
+    color: #aaa4ff;
+}
+
+.price {
+    background: #ffffff;
+    color: #1d263a;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.price small {
+    color: #7b8596;
+}
+
+.price strong {
+    font-size: 42px;
+    letter-spacing: -1px;
+    margin: 5px 0;
+}
+
+.price span {
+    font-size: 13px;
+    font-weight: 700;
+    color: #635bdb;
+}
+
+.price .muted {
+    font-size: 10px;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+/* =====================================
+   APK İNDİRME BÖLÜMÜ
+   ===================================== */
 
 .download {
+    max-width: 1120px;
+    margin: 55px auto 75px;
+    padding: 65px 24px;
     text-align: center;
-    padding: 65px 24px 85px;
-    background: #f0efff;
-    border-radius: 20px;
-    margin: 30px auto;
+    background: linear-gradient(135deg, #f0efff, #ffffff);
+    border: 1px solid #e4e1ff;
+    border-radius: 22px;
 }
 
+.download h2 {
+    color: #172033;
+    margin: 12px 0;
+}
+
+.download p {
+    font-size: 15px;
+    margin: 8px auto 24px;
+    color: #687386;
+}
+
+.download .btn,
 .download .btn.primary {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background: #635bdb;
     color: #ffffff !important;
-    padding: 16px 32px;
+    padding: 16px 34px;
     border-radius: 12px;
     font-size: 16px;
     font-weight: 800;
     text-decoration: none;
-    box-shadow: 0 8px 22px #635bdb44;
+    box-shadow: 0 8px 25px #635bdb44;
 }
 
+.download .btn:hover,
 .download .btn.primary:hover {
     background: #4941bd;
-    transform: translateY(-2px);
+    transform: translateY(-3px);
 }
 
 .download .note {
-    margin-top: 18px;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #8791a2;
 }
 
-@media(max-width:480px) {
+/* Eski indirme bekleme mesajını gizle */
+
+.coming {
+    display: none !important;
+}
+
+/* =====================================
+   ALT BİLGİ
+   ===================================== */
+
+footer {
+    background: #111827;
+    color: #ffffff;
+    padding: 35px max(calc((100% - 1120px)/2), 24px);
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.footer-brand span,
+footer > small {
+    font-size: 12px;
+    color: #aab2c2;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.footer-links a {
+    color: #d0d5df;
+}
+
+footer > small {
+    display: block;
+    border-top: 1px solid #30384a;
+    padding-top: 18px;
+}
+
+/* =====================================
+   DİĞER SAYFALAR
+   ===================================== */
+
+.page {
+    max-width: 850px;
+    margin: 60px auto;
+    padding: 0 24px 80px;
+}
+
+.page h1 {
+    font-size: 36px;
+}
+
+.page h2 {
+    font-size: 19px;
+    margin-top: 28px;
+}
+
+.page p,
+.page li {
+    color: #5f6b7e;
+}
+
+.warning {
+    background: #fff6df;
+    border: 1px solid #f1dfa8;
+    padding: 15px;
+    border-radius: 10px;
+    color: #71591b;
+    font-size: 13px;
+}
+
+.page a {
+    color: #635bdb;
+}
+
+/* =====================================
+   TABLET
+   ===================================== */
+
+@media(max-width: 900px) {
+
+    .hero {
+        gap: 35px;
+    }
+
+    .premium {
+        margin: 55px 20px;
+        padding: 35px;
+    }
+
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* =====================================
+   MOBİL
+   ===================================== */
+
+@media(max-width: 760px) {
+
+    .top {
+        padding: 12px 18px;
+        min-height: 68px;
+    }
+
+    .top nav {
+        gap: 12px;
+    }
+
+    .top nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 60px 22px 70px;
+        gap: 38px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .mock {
+        transform: none;
+    }
+
+    .premium {
+        margin: 35px 18px;
+        padding: 28px;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .price {
+        max-width: 330px;
+        width: 100%;
+    }
+
+    .section h2,
+    .premium h2,
+    .download h2 {
+        font-size: 29px;
+    }
+
+    .download {
+        margin: 35px 15px 55px;
+        padding: 45px 20px;
+    }
+
+}
+
+/* =====================================
+   KÜÇÜK TELEFONLAR
+   ===================================== */
+
+@media(max-width: 480px) {
+
+    .top nav {
+        gap: 10px;
+    }
+
+    .top nav a:nth-child(1) {
+        display: none;
+    }
+
+    .brand {
+        font-size: 15px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .download .btn,
     .download .btn.primary {
         width: 100%;
         max-width: 320px;
+        padding: 15px 18px;
     }
+
+    .footer-links {
+        gap: 12px;
+    }
+
 }
